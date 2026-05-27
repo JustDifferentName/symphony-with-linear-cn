@@ -1140,8 +1140,8 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
         assert :ok = StatusDashboard.render_offline_status()
       end)
 
-    assert rendered =~ "app_status=offline"
-    refute rendered =~ "Timestamp:"
+    assert rendered =~ "应用状态=离线"
+    refute rendered =~ "时间戳:"
   end
 
   test "status dashboard renders linear project link in header" do
@@ -1157,7 +1157,7 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
     rendered = StatusDashboard.format_snapshot_content_for_test(snapshot_data, 0.0)
 
     assert rendered =~ "https://linear.app/project/project/issues"
-    refute rendered =~ "Dashboard:"
+    refute rendered =~ "面板:"
   end
 
   test "status dashboard renders dashboard url on its own line when server port is configured" do
@@ -1184,9 +1184,9 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
 
     rendered = StatusDashboard.format_snapshot_content_for_test(snapshot_data, 0.0)
 
-    assert rendered =~ "│ Project:"
+    assert rendered =~ "│ Linear 项目:"
     assert rendered =~ "https://linear.app/project/project/issues"
-    assert rendered =~ "│ Dashboard:"
+    assert rendered =~ "│ 面板:"
     assert rendered =~ "http://127.0.0.1:4000/"
   end
 
@@ -1210,7 +1210,7 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
        }}
 
     waiting_rendered = StatusDashboard.format_snapshot_content_for_test(waiting_snapshot, 0.0)
-    assert waiting_rendered =~ "Next refresh:"
+    assert waiting_rendered =~ "下次刷新:"
     assert waiting_rendered =~ "2s"
 
     checking_snapshot =
@@ -1224,7 +1224,7 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
        }}
 
     checking_rendered = StatusDashboard.format_snapshot_content_for_test(checking_snapshot, 0.0)
-    assert checking_rendered =~ "checking now…"
+    assert checking_rendered =~ "正在检查…"
   end
 
   test "status dashboard adds a spacer line before backoff queue when no agents are active" do
@@ -1240,7 +1240,7 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
     rendered = StatusDashboard.format_snapshot_content_for_test(snapshot_data, 0.0)
     plain = Regex.replace(~r/\e\[[0-9;]*m/, rendered, "")
 
-    assert plain =~ ~r/No active agents\r?\n│\s*\r?\n├─ Backoff queue/
+    assert plain =~ ~r/没有运行中的 agent\r?\n│\s*\r?\n├─ 重试队列/
   end
 
   test "status dashboard adds a spacer line before backoff queue when agents are active" do
@@ -1279,7 +1279,7 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
     rendered = StatusDashboard.format_snapshot_content_for_test(snapshot_data, 0.0)
     plain = Regex.replace(~r/\e\[[0-9;]*m/, rendered, "")
 
-    assert plain =~ ~r/MT-777.*\r?\n│\s*\r?\n├─ Backoff queue/s
+    assert plain =~ ~r/MT-777.*\r?\n│\s*\r?\n├─ 重试队列/s
   end
 
   test "status dashboard renders an unstyled closing corner when the retry queue is empty" do
@@ -1721,8 +1721,8 @@ defmodule SymphonyElixir.OrchestratorStatusTest do
         assert :ok = SymphonyElixir.Application.stop(:normal)
       end)
 
-    assert rendered =~ "app_status=offline"
-    refute rendered =~ "Timestamp:"
+    assert rendered =~ "应用状态=离线"
+    refute rendered =~ "时间戳:"
   end
 
   defp wait_for_snapshot(pid, predicate, timeout_ms \\ 200) when is_function(predicate, 1) do

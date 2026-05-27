@@ -1,5 +1,15 @@
 # Symphony
 
+> [!NOTE]
+> This repository is a Chinese-localized derivative of
+> [OpenAI Symphony](https://github.com/openai/symphony). It keeps the upstream Apache-2.0 license
+> and experimental reference implementation, while adding local changes for Chinese usage,
+> including Chinese dashboard text, Chinese-friendly workflow handling, and UTF-8 prompt parsing
+> fixes for workflows and Linear issues containing Chinese content.
+>
+> 本仓库是基于 OpenAI Symphony 的二次开发版本，重点适配 Linear 中文 issue、中文
+> workflow prompt、中文观测界面和 UTF-8 编码解析等本地使用场景。
+
 Symphony turns project work into isolated, autonomous implementation runs, allowing teams to manage
 work instead of supervising coding agents.
 

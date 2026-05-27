@@ -1,21 +1,21 @@
 ```text
-╭─ SYMPHONY STATUS
-│ Agents: 0/10
-│ Throughput: 0 tps
-│ Runtime: 0m 0s
-│ Tokens: in 0 | out 0 | total 0
-│ Rate Limits: unavailable
-│ Project: https://linear.app/project/project/issues
-│ Dashboard: http://127.0.0.1:4000/
-│ Next refresh: n/a
-├─ Running
+╭─ SYMPHONY 状态
+│ Agent 数: 0/10
+│ 吞吐量: 0 tps
+│ 运行时长: 0m 0s
+│ Token: 输入 0 | 输出 0 | 总计 0
+│ 速率限制: 不可用
+│ Linear 项目: https://linear.app/project/project/issues
+│ 面板: http://127.0.0.1:4000/
+│ 下次刷新: 无
+├─ 运行中
 │
-│   ID       STAGE          PID      AGE / TURN   TOKENS     SESSION        EVENT                                  
+│   工单       阶段             PID      耗时/轮次...     TOKENS     会话             事件                                     
 │   ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
-│  No active agents
+│  没有运行中的 agent
 │
-├─ Backoff queue
+├─ 重试队列
 │
-│  No queued retries
+│  没有排队重试
 ╰─
 ```

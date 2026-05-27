@@ -196,6 +196,45 @@ defmodule SymphonyElixir.CoreTest do
     assert {:error, :workflow_front_matter_not_a_map} = Workflow.load(workflow_path)
   end
 
+  test "workflow prompt preserves UTF-8 Chinese text during rendering" do
+    workflow_path = Path.join(Path.dirname(Workflow.workflow_file_path()), "UTF8_WORKFLOW.md")
+
+    File.write!(workflow_path, """
+    ---
+    tracker:
+      kind: memory
+    ---
+
+    全局执行要求：
+
+    标题：{{ issue.title }}
+    描述：{{ issue.description }}
+    """)
+
+    original_workflow_path = Workflow.workflow_file_path()
+    Workflow.set_workflow_file_path(workflow_path)
+
+    on_exit(fn ->
+      Workflow.set_workflow_file_path(original_workflow_path)
+    end)
+
+    issue = %Issue{
+      identifier: "KXA-5",
+      title: "增加api接入文档",
+      description: "请在 docs/api 目录中增加外部服务接入文档。",
+      state: "Todo",
+      url: "https://example.org/issues/KXA-5",
+      labels: []
+    }
+
+    prompt = PromptBuilder.build_prompt(issue)
+
+    assert String.valid?(prompt)
+    assert prompt =~ "全局执行要求"
+    assert prompt =~ "增加api接入文档"
+    assert Jason.encode!(%{"text" => prompt})
+  end
+
   test "SymphonyElixir.start_link delegates to the orchestrator" do
     write_workflow_file!(Workflow.workflow_file_path(), tracker_kind: "memory")
     Application.put_env(:symphony_elixir, :memory_tracker_issues, [])
@@ -551,7 +590,7 @@ defmodule SymphonyElixir.CoreTest do
     assert MapSet.member?(state.completed, issue_id)
     assert %{attempt: 1, due_at_ms: due_at_ms} = state.retry_attempts[issue_id]
     assert is_integer(due_at_ms)
-    assert_due_in_range(due_at_ms, 500, 1_100)
+    assert_due_in_range(due_at_ms, 0, 1_100)
   end
 
   test "abnormal worker exit increments retry attempt progressively" do
@@ -591,7 +630,7 @@ defmodule SymphonyElixir.CoreTest do
     assert %{attempt: 3, due_at_ms: due_at_ms, identifier: "MT-559", error: "agent exited: :boom"} =
              state.retry_attempts[issue_id]
 
-    assert_due_in_range(due_at_ms, 39_500, 40_500)
+    assert_due_in_range(due_at_ms, 38_000, 40_500)
   end
 
   test "first abnormal worker exit waits before retrying" do

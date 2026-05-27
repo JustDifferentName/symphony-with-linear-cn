@@ -20,7 +20,7 @@ defmodule SymphonyElixirWeb.ObservabilityApiController do
         json(conn, payload)
 
       {:error, :issue_not_found} ->
-        error_response(conn, 404, "issue_not_found", "Issue not found")
+        error_response(conn, 404, "issue_not_found", "未找到 issue")
     end
   end
 
